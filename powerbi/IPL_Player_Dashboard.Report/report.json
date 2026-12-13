@@ -1,0 +1,184 @@
+{
+  "config": "{\"version\":\"5.51\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU02\",\"version\":\"5.51\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "IPL_Dark_Theme",
+            "path": "../theme_ipl_dark.json",
+            "type": 202
+          }
+        ],
+        "name": "RegisteredResources",
+        "type": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Overview & Top Performers",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSectionOverview",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"vis_season_slicer\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":16,\"width\":220,\"height\":88,\"z\":1000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_match.season\",\"active\":true}]}}}",
+          "filters": "[]",
+          "height": 88.0,
+          "width": 220.0,
+          "x": 20.0,
+          "y": 16.0,
+          "z": 1000.0
+        },
+        {
+          "config": "{\"name\":\"vis_team_slicer\",\"layouts\":[{\"id\":0,\"position\":{\"x\":256,\"y\":16,\"width\":280,\"height\":88,\"z\":1001}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_team.team_name\",\"active\":true}]}}}",
+          "filters": "[]",
+          "height": 88.0,
+          "width": 280.0,
+          "x": 256.0,
+          "y": 16.0,
+          "z": 1001.0
+        },
+        {
+          "config": "{\"name\":\"vis_orange_cap\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":120,\"width\":600,\"height\":580,\"z\":1002}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_player.player_name\"},{\"queryRef\":\"fact_deliveries.Total Runs\"},{\"queryRef\":\"fact_deliveries.Batting Average\"},{\"queryRef\":\"fact_deliveries.Batting Strike Rate\"}]}}}",
+          "filters": "[]",
+          "height": 580.0,
+          "width": 600.0,
+          "x": 20.0,
+          "y": 120.0,
+          "z": 1002.0
+        },
+        {
+          "config": "{\"name\":\"vis_purple_cap\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640,\"y\":120,\"width\":620,\"height\":580,\"z\":1003}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_player.player_name\"},{\"queryRef\":\"fact_deliveries.Wickets\"},{\"queryRef\":\"fact_deliveries.Economy Rate\"},{\"queryRef\":\"fact_deliveries.Bowling Average\"}]}}}",
+          "filters": "[]",
+          "height": 580.0,
+          "width": 620.0,
+          "x": 640.0,
+          "y": 120.0,
+          "z": 1003.0
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "Player Cards & Drill-Down",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSectionPlayerCards",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"vis_player_slicer\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":16,\"width\":320,\"height\":88,\"z\":1000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_player.player_name\",\"active\":true}]}}}",
+          "filters": "[]",
+          "height": 88.0,
+          "width": 320.0,
+          "x": 20.0,
+          "y": 16.0,
+          "z": 1000.0
+        },
+        {
+          "config": "{\"name\":\"vis_card_runs\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":120,\"width\":220,\"height\":120,\"z\":1001}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_deliveries.Total Runs\"}]}}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 220.0,
+          "x": 20.0,
+          "y": 120.0,
+          "z": 1001.0
+        },
+        {
+          "config": "{\"name\":\"vis_card_avg\",\"layouts\":[{\"id\":0,\"position\":{\"x\":256,\"y\":120,\"width\":220,\"height\":120,\"z\":1002}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_deliveries.Batting Average\"}]}}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 220.0,
+          "x": 256.0,
+          "y": 120.0,
+          "z": 1002.0
+        },
+        {
+          "config": "{\"name\":\"vis_card_sr\",\"layouts\":[{\"id\":0,\"position\":{\"x\":492,\"y\":120,\"width\":220,\"height\":120,\"z\":1003}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_deliveries.Batting Strike Rate\"}]}}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 220.0,
+          "x": 492.0,
+          "y": 120.0,
+          "z": 1003.0
+        },
+        {
+          "config": "{\"name\":\"vis_card_wickets\",\"layouts\":[{\"id\":0,\"position\":{\"x\":728,\"y\":120,\"width\":220,\"height\":120,\"z\":1004}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_deliveries.Wickets\"}]}}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 220.0,
+          "x": 728.0,
+          "y": 120.0,
+          "z": 1004.0
+        },
+        {
+          "config": "{\"name\":\"vis_card_econ\",\"layouts\":[{\"id\":0,\"position\":{\"x\":964,\"y\":120,\"width\":220,\"height\":120,\"z\":1005}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_deliveries.Economy Rate\"}]}}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 220.0,
+          "x": 964.0,
+          "y": 120.0,
+          "z": 1005.0
+        },
+        {
+          "config": "{\"name\":\"vis_season_drill\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":260,\"width\":1240,\"height\":440,\"z\":1006}}],\"singleVisual\":{\"visualType\":\"lineClusteredColumnComboChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_match.season\",\"active\":true},{\"queryRef\":\"dim_match.match_date\"}],\"Y\":[{\"queryRef\":\"fact_deliveries.Total Runs\"}],\"Y2\":[{\"queryRef\":\"fact_deliveries.Batting Strike Rate\"}]}}}",
+          "filters": "[]",
+          "height": 440.0,
+          "width": 1240.0,
+          "x": 20.0,
+          "y": 260.0,
+          "z": 1006.0
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "Player Comparison",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSectionComparison",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"vis_comp_a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":16,\"width\":360,\"height\":88,\"z\":1000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_player.player_name\",\"active\":true}]}}}",
+          "filters": "[]",
+          "height": 88.0,
+          "width": 360.0,
+          "x": 20.0,
+          "y": 16.0,
+          "z": 1000.0
+        },
+        {
+          "config": "{\"name\":\"vis_comp_b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":660,\"y\":16,\"width\":360,\"height\":88,\"z\":1001}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_player_compare.player_name\",\"active\":true}]}}}",
+          "filters": "[]",
+          "height": 88.0,
+          "width": 360.0,
+          "x": 660.0,
+          "y": 16.0,
+          "z": 1001.0
+        },
+        {
+          "config": "{\"name\":\"vis_comp_table\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":120,\"width\":1240,\"height\":580,\"z\":1002}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_deliveries.match_phase\"},{\"queryRef\":\"fact_deliveries.Total Runs\"},{\"queryRef\":\"fact_deliveries.Player B Runs\"},{\"queryRef\":\"fact_deliveries.Wickets\"},{\"queryRef\":\"fact_deliveries.Player B Wickets\"}]}}}",
+          "filters": "[]",
+          "height": 580.0,
+          "width": 1240.0,
+          "x": 20.0,
+          "y": 120.0,
+          "z": 1002.0
+        }
+      ],
+      "width": 1280.0
+    }
+  ]
+}

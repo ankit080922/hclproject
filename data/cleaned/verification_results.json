@@ -1,0 +1,247 @@
+{
+  "five_player_comparison": [
+    {
+      "player_name": "V Kohli",
+      "display_name": "Virat Kohli",
+      "dataset_runs": 8004,
+      "official_runs": 8004,
+      "runs_diff": 0,
+      "dataset_innings": 244,
+      "official_innings": 244,
+      "dataset_not_outs": 37,
+      "official_not_outs": 37,
+      "dataset_batting_avg": 38.67,
+      "official_batting_avg": 38.67,
+      "dataset_strike_rate": 131.97,
+      "official_strike_rate": 131.97,
+      "dataset_wickets": 4,
+      "official_wickets": 4,
+      "dataset_economy": 8.8
+    },
+    {
+      "player_name": "RG Sharma",
+      "display_name": "Rohit Sharma",
+      "dataset_runs": 6628,
+      "official_runs": 6628,
+      "runs_diff": 0,
+      "dataset_innings": 252,
+      "official_innings": 252,
+      "dataset_not_outs": 29,
+      "official_not_outs": 31,
+      "dataset_batting_avg": 29.72,
+      "official_batting_avg": 29.72,
+      "dataset_strike_rate": 131.14,
+      "official_strike_rate": 131.23,
+      "dataset_wickets": 15,
+      "official_wickets": 15,
+      "dataset_economy": 8.02
+    },
+    {
+      "player_name": "DA Warner",
+      "display_name": "David Warner",
+      "dataset_runs": 6565,
+      "official_runs": 6565,
+      "runs_diff": 0,
+      "dataset_innings": 184,
+      "official_innings": 184,
+      "dataset_not_outs": 22,
+      "official_not_outs": 21,
+      "dataset_batting_avg": 40.52,
+      "official_batting_avg": 40.52,
+      "dataset_strike_rate": 139.77,
+      "official_strike_rate": 139.77,
+      "dataset_wickets": 0,
+      "official_wickets": 0,
+      "dataset_economy": 12.0
+    },
+    {
+      "player_name": "MS Dhoni",
+      "display_name": "MS Dhoni",
+      "dataset_runs": 5243,
+      "official_runs": 5243,
+      "runs_diff": 0,
+      "dataset_innings": 228,
+      "official_innings": 231,
+      "dataset_not_outs": 94,
+      "official_not_outs": 83,
+      "dataset_batting_avg": 39.13,
+      "official_batting_avg": 39.13,
+      "dataset_strike_rate": 137.54,
+      "official_strike_rate": 137.54,
+      "dataset_wickets": 0,
+      "official_wickets": 0,
+      "dataset_economy": null
+    },
+    {
+      "player_name": "JJ Bumrah",
+      "display_name": "Jasprit Bumrah",
+      "dataset_runs": 68,
+      "official_runs": 75,
+      "runs_diff": -7,
+      "dataset_innings": 27,
+      "official_innings": 23,
+      "dataset_not_outs": 20,
+      "official_not_outs": 18,
+      "dataset_batting_avg": 9.71,
+      "official_batting_avg": 11.53,
+      "dataset_strike_rate": 87.18,
+      "official_strike_rate": 127.11,
+      "dataset_wickets": 165,
+      "official_wickets": 165,
+      "dataset_economy": 7.3
+    }
+  ],
+  "undefeated_batters_sample": [
+    {
+      "player_name": "JR Hazlewood",
+      "runs": 19,
+      "balls": 28,
+      "dismissals": 0,
+      "batting_avg": "NULL",
+      "strike_rate": 67.86
+    },
+    {
+      "player_name": "AJ Hosein",
+      "runs": 16,
+      "balls": 10,
+      "dismissals": 0,
+      "batting_avg": "NULL",
+      "strike_rate": 160.0
+    },
+    {
+      "player_name": "AR Bawne",
+      "runs": 12,
+      "balls": 12,
+      "dismissals": 0,
+      "batting_avg": "NULL",
+      "strike_rate": 100.0
+    },
+    {
+      "player_name": "DAJ Bracewell",
+      "runs": 12,
+      "balls": 9,
+      "dismissals": 0,
+      "batting_avg": "NULL",
+      "strike_rate": 133.33
+    },
+    {
+      "player_name": "K Upadhyay",
+      "runs": 12,
+      "balls": 9,
+      "dismissals": 0,
+      "batting_avg": "NULL",
+      "strike_rate": 133.33
+    }
+  ],
+  "zero_ball_batters_sample": [
+    {
+      "player_name": "A Nel",
+      "innings": 1,
+      "runs": 0,
+      "balls": 0,
+      "strike_rate": "NULL"
+    }
+  ],
+  "batting_top15_season_ties_count": 19,
+  "batting_ties_sample": [
+    {
+      "season": 2024,
+      "player_name": "PD Salt",
+      "runs": 435,
+      "strike_rate": 182.01,
+      "season_rank_std": 14,
+      "season_rank_dense": 14
+    },
+    {
+      "season": 2024,
+      "player_name": "YBK Jaiswal",
+      "runs": 435,
+      "strike_rate": 155.91,
+      "season_rank_std": 14,
+      "season_rank_dense": 14
+    },
+    {
+      "season": 2019,
+      "player_name": "CA Lynn",
+      "runs": 405,
+      "strike_rate": 139.66,
+      "season_rank_std": 14,
+      "season_rank_dense": 14
+    },
+    {
+      "season": 2019,
+      "player_name": "RG Sharma",
+      "runs": 405,
+      "strike_rate": 128.57,
+      "season_rank_std": 14,
+      "season_rank_dense": 14
+    },
+    {
+      "season": 2016,
+      "player_name": "G Gambhir",
+      "runs": 501,
+      "strike_rate": 121.9,
+      "season_rank_std": 4,
+      "season_rank_dense": 4
+    },
+    {
+      "season": 2016,
+      "player_name": "S Dhawan",
+      "runs": 501,
+      "strike_rate": 116.78,
+      "season_rank_std": 4,
+      "season_rank_dense": 4
+    }
+  ],
+  "bowling_top10_season_ties_count": 262,
+  "bowling_ties_sample": [
+    {
+      "season": 2024,
+      "player_name": "AD Russell",
+      "wickets": 19,
+      "economy_rate": 10.06,
+      "season_rank_std": 4,
+      "season_rank_dense": 4
+    },
+    {
+      "season": 2024,
+      "player_name": "Arshdeep Singh",
+      "wickets": 19,
+      "economy_rate": 10.03,
+      "season_rank_std": 4,
+      "season_rank_dense": 4
+    },
+    {
+      "season": 2024,
+      "player_name": "Avesh Khan",
+      "wickets": 19,
+      "economy_rate": 9.59,
+      "season_rank_std": 4,
+      "season_rank_dense": 4
+    },
+    {
+      "season": 2024,
+      "player_name": "Harshit Rana",
+      "wickets": 19,
+      "economy_rate": 9.08,
+      "season_rank_std": 4,
+      "season_rank_dense": 4
+    },
+    {
+      "season": 2024,
+      "player_name": "T Natarajan",
+      "wickets": 19,
+      "economy_rate": 9.06,
+      "season_rank_std": 4,
+      "season_rank_dense": 4
+    },
+    {
+      "season": 2024,
+      "player_name": "PJ Cummins",
+      "wickets": 18,
+      "economy_rate": 9.28,
+      "season_rank_std": 9,
+      "season_rank_dense": 5
+    }
+  ]
+}

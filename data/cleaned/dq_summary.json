@@ -1,0 +1,42 @@
+{
+  "raw_matches_rows": 1095,
+  "raw_deliveries_rows": 260920,
+  "matches_string_cleanup": {
+    "padded_headers": 0,
+    "trimmed_cells": 0,
+    "na_literals_normalized": 1160
+  },
+  "deliveries_string_cleanup": {
+    "padded_headers": 16,
+    "trimmed_cells": 4174720,
+    "na_literals_normalized": 994301
+  },
+  "raw_matches_nulls": {
+    "city": 51,
+    "player_of_match": 5,
+    "winner": 5,
+    "result_margin": 19,
+    "target_runs": 3,
+    "target_overs": 3,
+    "method": 1074
+  },
+  "raw_deliveries_nulls": {
+    "extras_type": 246795,
+    "player_dismissed": 247970,
+    "dismissal_kind": 247970,
+    "fielder": 251566
+  },
+  "exact_duplicate_deliveries": 0,
+  "team_alias_replacements": 143564,
+  "unique_raw_venues": 58,
+  "unique_cleaned_venues": 36,
+  "cleaned_dim_player_rows": 741,
+  "cleaned_dim_team_rows": 15,
+  "cleaned_dim_venue_rows": 36,
+  "cleaned_dim_match_rows": 1095,
+  "cleaned_fact_deliveries_rows": 260920,
+  "super_over_deliveries": 161,
+  "zero_ball_batting_season_rows": 3,
+  "undefeated_batting_season_rows": 253,
+  "seasons_covered": "2008-2024"
+}

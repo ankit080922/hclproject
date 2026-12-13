@@ -1,0 +1,29 @@
+table dim_player_compare
+	lineageTag: 10000000-0000-0000-0000-000000000002
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: player_id
+
+	column player_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: player_name
+
+	column primary_role
+		dataType: string
+		summarizeBy: none
+		sourceColumn: primary_role
+
+	partition dim_player_compare = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_player.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    SelectCols = Table.SelectColumns(Headers, {"player_id", "player_name", "primary_role"}),
+				    Types = Table.TransformColumnTypes(SelectCols, {{"player_id", Int64.Type}, {"player_name", type text}, {"primary_role", type text}})
+				in
+				    Types

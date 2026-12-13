@@ -1,0 +1,64 @@
+{
+  "name": "IPL Championship Dark Theme",
+  "dataColors": [
+    "#38BDF8",
+    "#F59E0B",
+    "#10B981",
+    "#A78BFA",
+    "#F43F5E",
+    "#FB923C",
+    "#2DD4BF",
+    "#E879F9"
+  ],
+  "background": "#0B1120",
+  "foreground": "#F8FAFC",
+  "tableAccent": "#38BDF8",
+  "good": "#10B981",
+  "neutral": "#F59E0B",
+  "bad": "#F43F5E",
+  "maximum": "#38BDF8",
+  "center": "#1E293B",
+  "minimum": "#0F172A",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#111827" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#1E293B" } },
+            "radius": 10
+          }
+        ],
+        "title": [
+          {
+            "fontColor": { "solid": { "color": "#F8FAFC" } },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": { "solid": { "color": "#38BDF8" } },
+            "fontSize": 26
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": { "solid": { "color": "#94A3B8" } },
+            "fontSize": 11
+          }
+        ]
+      }
+    }
+  }
+}

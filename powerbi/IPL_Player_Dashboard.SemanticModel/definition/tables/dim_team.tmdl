@@ -1,0 +1,40 @@
+table dim_team
+	lineageTag: 10000000-0000-0000-0000-000000000003
+
+	column team_id
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column team_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: team_name
+
+	column team_short_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: team_short_code
+
+	column canonical_franchise
+		dataType: string
+		summarizeBy: none
+		sourceColumn: canonical_franchise
+
+	column is_active_franchise
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_active_franchise
+
+	partition dim_team = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_team.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"team_id", Int64.Type}, {"team_name", type text}, {"team_short_code", type text}, {"canonical_franchise", type text}, {"is_active_franchise", Int64.Type}})
+				in
+				    Types

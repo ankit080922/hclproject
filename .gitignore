@@ -1,0 +1,10 @@
+# Raw & generated large files (keep cleaned CSVs or ignore raw large zips)
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.log
+.DS_Store
+Thumbs.db
+data/raw/*.zip

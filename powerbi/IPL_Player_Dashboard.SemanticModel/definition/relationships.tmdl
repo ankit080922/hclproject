@@ -1,0 +1,30 @@
+relationship rel_fact_match
+	fromColumn: fact_deliveries.match_id
+	toColumn: dim_match.match_id
+
+relationship rel_match_venue
+	fromColumn: dim_match.venue_id
+	toColumn: dim_venue.venue_id
+
+relationship rel_fact_bat_team
+	fromColumn: fact_deliveries.batting_team_id
+	toColumn: dim_team.team_id
+
+relationship rel_fact_bowl_team
+	isActive: false
+	fromColumn: fact_deliveries.bowling_team_id
+	toColumn: dim_team.team_id
+
+relationship rel_fact_batter
+	fromColumn: fact_deliveries.batter_id
+	toColumn: dim_player.player_id
+
+relationship rel_fact_bowler
+	isActive: false
+	fromColumn: fact_deliveries.bowler_id
+	toColumn: dim_player.player_id
+
+relationship rel_fact_dismissed
+	isActive: false
+	fromColumn: fact_deliveries.player_dismissed_id
+	toColumn: dim_player.player_id

@@ -1,0 +1,34 @@
+table dim_venue
+	lineageTag: 10000000-0000-0000-0000-000000000004
+
+	column venue_id
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: venue_id
+
+	column venue_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: venue_name
+
+	column city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	column country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country
+
+	partition dim_venue = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_venue.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"venue_id", Int64.Type}, {"venue_name", type text}, {"city", type text}, {"country", type text}})
+				in
+				    Types

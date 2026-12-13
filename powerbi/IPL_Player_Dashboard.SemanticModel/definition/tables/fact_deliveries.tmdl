@@ -1,0 +1,205 @@
+table fact_deliveries
+	lineageTag: 10000000-0000-0000-0000-000000000006
+
+	measure 'Total Runs' = CALCULATE(SUM(fact_deliveries[batsman_runs]), fact_deliveries[is_super_over] = 0)
+		formatString: #,0
+
+	measure 'Balls Faced' = CALCULATE(SUM(fact_deliveries[is_batter_ball]), fact_deliveries[is_super_over] = 0)
+		formatString: #,0
+
+	measure 'Batting Innings' =
+			VAR BatApps = CALCULATETABLE(VALUES(fact_deliveries[match_id]), fact_deliveries[is_super_over] = 0)
+			VAR NonStrikerDismissed = CALCULATETABLE(VALUES(fact_deliveries[match_id]), fact_deliveries[is_super_over] = 0, fact_deliveries[is_wicket] = 1, USERELATIONSHIP(fact_deliveries[player_dismissed_id], dim_player[player_id]))
+			RETURN COUNTROWS(DISTINCT(UNION(BatApps, NonStrikerDismissed)))
+		formatString: #,0
+
+	measure Dismissals = CALCULATE(COUNTROWS(fact_deliveries), fact_deliveries[is_super_over] = 0, fact_deliveries[is_wicket] = 1, fact_deliveries[dismissal_kind] <> "retired hurt", USERELATIONSHIP(fact_deliveries[player_dismissed_id], dim_player[player_id]))
+		formatString: #,0
+
+	measure 'Not Outs' = MAX(0, [Batting Innings] - [Dismissals])
+		formatString: #,0
+
+	measure 'Batting Average' = DIVIDE([Total Runs], [Dismissals], BLANK())
+		formatString: 0.00
+
+	measure 'Batting Strike Rate' = DIVIDE([Total Runs] * 100.0, [Balls Faced], BLANK())
+		formatString: 0.00
+
+	measure Fours = CALCULATE(COUNTROWS(fact_deliveries), fact_deliveries[is_super_over] = 0, fact_deliveries[batsman_runs] = 4)
+		formatString: #,0
+
+	measure Sixes = CALCULATE(COUNTROWS(fact_deliveries), fact_deliveries[is_super_over] = 0, fact_deliveries[batsman_runs] = 6)
+		formatString: #,0
+
+	measure 'Legal Balls Bowled' = CALCULATE(SUM(fact_deliveries[is_legal_ball]), fact_deliveries[is_super_over] = 0, USERELATIONSHIP(fact_deliveries[bowler_id], dim_player[player_id]))
+		formatString: #,0
+
+	measure 'Runs Conceded' = CALCULATE(SUM(fact_deliveries[bowler_runs_conceded]), fact_deliveries[is_super_over] = 0, USERELATIONSHIP(fact_deliveries[bowler_id], dim_player[player_id]))
+		formatString: #,0
+
+	measure Wickets = CALCULATE(SUM(fact_deliveries[is_bowler_wicket]), fact_deliveries[is_super_over] = 0, USERELATIONSHIP(fact_deliveries[bowler_id], dim_player[player_id]))
+		formatString: #,0
+
+	measure 'Economy Rate' = DIVIDE([Runs Conceded], DIVIDE([Legal Balls Bowled], 6.0, BLANK()), BLANK())
+		formatString: 0.00
+
+	measure 'Bowling Average' = DIVIDE([Runs Conceded], [Wickets], BLANK())
+		formatString: 0.00
+
+	measure 'Player B Runs' = CALCULATE([Total Runs], REMOVEFILTERS(dim_player), TREATAS(VALUES(dim_player_compare[player_id]), fact_deliveries[batter_id]))
+		formatString: #,0
+
+	measure 'Player B Wickets' = CALCULATE(SUM(fact_deliveries[is_bowler_wicket]), fact_deliveries[is_super_over] = 0, REMOVEFILTERS(dim_player), TREATAS(VALUES(dim_player_compare[player_id]), fact_deliveries[bowler_id]))
+		formatString: #,0
+
+	column delivery_id
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: delivery_id
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: match_id
+
+	column inning
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: inning
+
+	column batting_team_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: batting_team_id
+
+	column bowling_team_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: bowling_team_id
+
+	column over_num
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: over_num
+
+	column ball_num
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ball_num
+
+	column match_phase
+		dataType: string
+		summarizeBy: none
+		sourceColumn: match_phase
+
+	column batter_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: batter_id
+
+	column bowler_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: bowler_id
+
+	column non_striker_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: non_striker_id
+
+	column batsman_runs
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: batsman_runs
+
+	column extra_runs
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: extra_runs
+
+	column total_runs
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: total_runs
+
+	column extras_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: extras_type
+
+	column is_legal_ball
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: is_legal_ball
+
+	column is_batter_ball
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: is_batter_ball
+
+	column bowler_runs_conceded
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: bowler_runs_conceded
+
+	column is_wicket
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: is_wicket
+
+	column dismissal_kind
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dismissal_kind
+
+	column player_dismissed_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: player_dismissed_id
+
+	column fielder_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fielder_id
+
+	column is_bowler_wicket
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: is_bowler_wicket
+
+	column is_super_over
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_super_over
+
+	partition fact_deliveries = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_deliveries.csv"), [Delimiter=",", Columns=24, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"delivery_id", Int64.Type}, {"match_id", Int64.Type}, {"inning", Int64.Type}, {"batting_team_id", Int64.Type}, {"bowling_team_id", Int64.Type}, {"over_num", Int64.Type}, {"ball_num", Int64.Type}, {"match_phase", type text}, {"batter_id", Int64.Type}, {"bowler_id", Int64.Type}, {"non_striker_id", Int64.Type}, {"batsman_runs", Int64.Type}, {"extra_runs", Int64.Type}, {"total_runs", Int64.Type}, {"extras_type", type text}, {"is_legal_ball", Int64.Type}, {"is_batter_ball", Int64.Type}, {"bowler_runs_conceded", Int64.Type}, {"is_wicket", Int64.Type}, {"dismissal_kind", type text}, {"player_dismissed_id", Int64.Type}, {"fielder_id", Int64.Type}, {"is_bowler_wicket", Int64.Type}, {"is_super_over", Int64.Type}})
+				in
+				    Types

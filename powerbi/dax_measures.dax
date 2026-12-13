@@ -1,0 +1,237 @@
+// =============================================================================
+// IPL Player Performance Dashboard — Complete DAX Measure Library
+// Model Tables: dim_player, dim_player_compare, dim_team, dim_venue,
+//               dim_match, fact_deliveries, agg_player_batting_season,
+//               agg_player_bowling_season, agg_player_phase
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. CORE BATTING MEASURES (Fact Delivery Grain — Respects Not-Outs & Missing Balls)
+// -----------------------------------------------------------------------------
+Total Runs =
+CALCULATE(
+    SUM(fact_deliveries[batsman_runs]),
+    fact_deliveries[is_super_over] = 0
+)
+
+Balls Faced =
+CALCULATE(
+    SUM(fact_deliveries[is_batter_ball]),
+    fact_deliveries[is_super_over] = 0
+)
+
+Batting Innings =
+VAR BatApps =
+    CALCULATETABLE(
+        VALUES(fact_deliveries[match_id]),
+        fact_deliveries[is_super_over] = 0
+    )
+VAR NonStrikerDismissed =
+    CALCULATETABLE(
+        VALUES(fact_deliveries[match_id]),
+        fact_deliveries[is_super_over] = 0,
+        fact_deliveries[is_wicket] = 1,
+        USERELATIONSHIP(fact_deliveries[player_dismissed_id], dim_player[player_id])
+    )
+RETURN
+COUNTROWS(DISTINCT(UNION(BatApps, NonStrikerDismissed)))
+
+Dismissals =
+CALCULATE(
+    COUNTROWS(fact_deliveries),
+    fact_deliveries[is_super_over] = 0,
+    fact_deliveries[is_wicket] = 1,
+    fact_deliveries[dismissal_kind] <> "retired hurt",
+    USERELATIONSHIP(fact_deliveries[player_dismissed_id], dim_player[player_id])
+)
+
+Not Outs =
+MAX(0, [Batting Innings] - [Dismissals])
+
+Batting Average =
+DIVIDE([Total Runs], [Dismissals], BLANK())
+
+Batting Strike Rate =
+DIVIDE([Total Runs] * 100.0, [Balls Faced], BLANK())
+
+Fours =
+CALCULATE(
+    COUNTROWS(fact_deliveries),
+    fact_deliveries[is_super_over] = 0,
+    fact_deliveries[batsman_runs] = 4
+)
+
+Sixes =
+CALCULATE(
+    COUNTROWS(fact_deliveries),
+    fact_deliveries[is_super_over] = 0,
+    fact_deliveries[batsman_runs] = 6
+)
+
+Boundary Pct =
+DIVIDE(([Fours] * 4 + [Sixes] * 6) * 100.0, [Total Runs], BLANK())
+
+Highest Score =
+MAXX(
+    SUMMARIZE(
+        FILTER(fact_deliveries, fact_deliveries[is_super_over] = 0),
+        fact_deliveries[match_id],
+        "InningsRuns", SUM(fact_deliveries[batsman_runs])
+    ),
+    [InningsRuns]
+)
+
+Fifties =
+COUNTROWS(
+    FILTER(
+        SUMMARIZE(
+            FILTER(fact_deliveries, fact_deliveries[is_super_over] = 0),
+            fact_deliveries[match_id],
+            "InningsRuns", SUM(fact_deliveries[batsman_runs])
+        ),
+        [InningsRuns] >= 50 && [InningsRuns] < 100
+    )
+)
+
+Hundreds =
+COUNTROWS(
+    FILTER(
+        SUMMARIZE(
+            FILTER(fact_deliveries, fact_deliveries[is_super_over] = 0),
+            fact_deliveries[match_id],
+            "InningsRuns", SUM(fact_deliveries[batsman_runs])
+        ),
+        [InningsRuns] >= 100
+    )
+)
+
+// -----------------------------------------------------------------------------
+// 2. CORE BOWLING MEASURES (Uses inactive relationship fact_deliveries[bowler_id])
+// -----------------------------------------------------------------------------
+Legal Balls Bowled =
+CALCULATE(
+    SUM(fact_deliveries[is_legal_ball]),
+    fact_deliveries[is_super_over] = 0,
+    USERELATIONSHIP(fact_deliveries[bowler_id], dim_player[player_id])
+)
+
+Overs Bowled =
+VAR B = [Legal Balls Bowled]
+RETURN
+QUOTIENT(B, 6) + MOD(B, 6) / 10.0
+
+Runs Conceded =
+CALCULATE(
+    SUM(fact_deliveries[bowler_runs_conceded]),
+    fact_deliveries[is_super_over] = 0,
+    USERELATIONSHIP(fact_deliveries[bowler_id], dim_player[player_id])
+)
+
+Wickets =
+CALCULATE(
+    SUM(fact_deliveries[is_bowler_wicket]),
+    fact_deliveries[is_super_over] = 0,
+    USERELATIONSHIP(fact_deliveries[bowler_id], dim_player[player_id])
+)
+
+Economy Rate =
+DIVIDE([Runs Conceded], DIVIDE([Legal Balls Bowled], 6.0, BLANK()), BLANK())
+
+Bowling Average =
+DIVIDE([Runs Conceded], [Wickets], BLANK())
+
+Bowling Strike Rate =
+DIVIDE([Legal Balls Bowled], [Wickets], BLANK())
+
+// -----------------------------------------------------------------------------
+// 3. RANKING MEASURES (Dense Rank with Ties Handled Cleanly)
+// -----------------------------------------------------------------------------
+Season Runs Rank (Dense) =
+IF(
+    HASONEVALUE(dim_player[player_name]),
+    RANKX(
+        ALLSELECTED(dim_player[player_name]),
+        [Total Runs],
+        ,
+        DESC,
+        Dense
+    ),
+    BLANK()
+)
+
+Season Wickets Rank (Dense) =
+IF(
+    HASONEVALUE(dim_player[player_name]),
+    RANKX(
+        ALLSELECTED(dim_player[player_name]),
+        [Wickets],
+        ,
+        DESC,
+        Dense
+    ),
+    BLANK()
+)
+
+// -----------------------------------------------------------------------------
+// 4. PLAYER COMPARISON PAGE MEASURES (Player A = dim_player, Player B = dim_player_compare)
+// -----------------------------------------------------------------------------
+Player A Label = SELECTEDVALUE(dim_player[player_name], "Select Player A")
+Player B Label = SELECTEDVALUE(dim_player_compare[player_name], "Select Player B")
+
+Player B Runs =
+CALCULATE(
+    [Total Runs],
+    REMOVEFILTERS(dim_player),
+    TREATAS(VALUES(dim_player_compare[player_id]), fact_deliveries[batter_id])
+)
+
+Player B Strike Rate =
+VAR R = [Player B Runs]
+VAR B =
+    CALCULATE(
+        [Balls Faced],
+        REMOVEFILTERS(dim_player),
+        TREATAS(VALUES(dim_player_compare[player_id]), fact_deliveries[batter_id])
+    )
+RETURN
+DIVIDE(R * 100.0, B, BLANK())
+
+Player B Batting Avg =
+VAR R = [Player B Runs]
+VAR D =
+    CALCULATE(
+        COUNTROWS(fact_deliveries),
+        fact_deliveries[is_super_over] = 0,
+        fact_deliveries[is_wicket] = 1,
+        fact_deliveries[dismissal_kind] <> "retired hurt",
+        REMOVEFILTERS(dim_player),
+        TREATAS(VALUES(dim_player_compare[player_id]), fact_deliveries[player_dismissed_id])
+    )
+RETURN
+DIVIDE(R, D, BLANK())
+
+Player B Wickets =
+CALCULATE(
+    SUM(fact_deliveries[is_bowler_wicket]),
+    fact_deliveries[is_super_over] = 0,
+    REMOVEFILTERS(dim_player),
+    TREATAS(VALUES(dim_player_compare[player_id]), fact_deliveries[bowler_id])
+)
+
+Player B Economy =
+VAR RC =
+    CALCULATE(
+        SUM(fact_deliveries[bowler_runs_conceded]),
+        fact_deliveries[is_super_over] = 0,
+        REMOVEFILTERS(dim_player),
+        TREATAS(VALUES(dim_player_compare[player_id]), fact_deliveries[bowler_id])
+    )
+VAR LB =
+    CALCULATE(
+        SUM(fact_deliveries[is_legal_ball]),
+        fact_deliveries[is_super_over] = 0,
+        REMOVEFILTERS(dim_player),
+        TREATAS(VALUES(dim_player_compare[player_id]), fact_deliveries[bowler_id])
+    )
+RETURN
+DIVIDE(RC, DIVIDE(LB, 6.0, BLANK()), BLANK())
